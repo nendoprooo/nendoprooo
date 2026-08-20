@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
     marginRight: 6,
   },
   stepDotText: { color: colors.textInverse, fontSize: 11, fontWeight: "700" },
-  stepPillLabel: { color: colors.primaryDark, fontSize: 12, fontWeight: "600" },
+  stepPillLabel: { color: colors.primaryLight, fontSize: 12, fontWeight: "600" },
 
   totalCard: {
     backgroundColor: colors.primary,
@@ -300,7 +300,7 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     ...shadow.floating,
   },
-  totalLabel: { color: "#D8E0DA", fontSize: 13 },
+  totalLabel: { color: colors.onPrimaryMuted, fontSize: 13 },
   totalValue: {
     color: colors.textInverse,
     fontSize: 36,
@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 6,
   },
-  breakLabel: { color: "#D8E0DA", fontSize: 11 },
+  breakLabel: { color: colors.onPrimaryMuted, fontSize: 11 },
   breakValue: { color: colors.textInverse, fontSize: 11, fontWeight: "700" },
 
   balanceBox: {
@@ -328,8 +328,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     marginTop: spacing.md,
   },
-  balanceOk: { backgroundColor: "#E8F1EA" },
-  balanceWarn: { backgroundColor: "#FBEAEA" },
+  balanceOk: { backgroundColor: colors.successSoft },
+  balanceWarn: { backgroundColor: colors.dangerSoft },
   balanceText: { fontSize: 13, fontWeight: "600", flex: 1 },
 
   sectionLabel: {

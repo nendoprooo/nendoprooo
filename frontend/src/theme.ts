@@ -1,26 +1,31 @@
-// Theme tokens for SplitBill – a warm, natural palette (sage green + warm stone).
+// Theme tokens for SplitBill – elegant dark theme (deep charcoal green + warm terracotta).
 export const colors = {
-  bg: "#F7F5F1",
-  surface: "#FFFFFF",
-  surfaceAlt: "#EFEAE3",
-  border: "#E4DED5",
-  text: "#1C1C1C",
-  textMuted: "#6B6B6B",
+  bg: "#101311",
+  surface: "#1A1E1B",
+  surfaceAlt: "#242923",
+  border: "#2E342F",
+  text: "#EDEEEA",
+  textMuted: "#98A198",
   textInverse: "#FFFFFF",
-  primary: "#3A5A47", // moss green
+  primary: "#4E7A5E", // moss green (dark-mode tuned)
   primaryDark: "#2C4636",
-  primarySoft: "#DDE7DF",
-  accent: "#C88B5B", // terracotta
-  danger: "#B34C4C",
-  success: "#4A7C59",
-  chip1: "#C88B5B",
-  chip2: "#3A5A47",
+  primarySoft: "#233227",
+  primaryLight: "#9FC3AB", // text/icons on dark green soft backgrounds
+  onPrimaryMuted: "#C9D8CC", // muted text on primary/primaryDark surfaces
+  accent: "#D89A6A", // terracotta
+  accentSoft: "#33291F",
+  danger: "#E07A7A",
+  dangerSoft: "#3A2424",
+  success: "#7FB08C",
+  successSoft: "#1F2F24",
+  chip1: "#D89A6A",
+  chip2: "#6FA97F",
   chip3: "#8AA096",
-  chip4: "#B34C4C",
-  chip5: "#6B7A99",
-  chip6: "#A57F52",
-  chip7: "#4E6E5D",
-  chip8: "#8C6E63",
+  chip4: "#D97B7B",
+  chip5: "#8496C0",
+  chip6: "#C39A64",
+  chip7: "#6E9A82",
+  chip8: "#B08D80",
 };
 
 export const chipColors = [
@@ -69,14 +74,14 @@ export const shadow = {
   card: {
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
+    shadowOpacity: 0.35,
     shadowRadius: 8,
     elevation: 2,
   },
   floating: {
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.15,
+    shadowOpacity: 0.45,
     shadowRadius: 16,
     elevation: 6,
   },

@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   heroTitle: { color: colors.textInverse, fontSize: 20, fontWeight: "700" },
-  heroSubtitle: { color: "#D8E0DA", fontSize: 13, marginTop: 4, textAlign: "center" },
+  heroSubtitle: { color: colors.onPrimaryMuted, fontSize: 13, marginTop: 4, textAlign: "center" },
 
   stepsCard: {
     backgroundColor: colors.surface,
@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginRight: spacing.md,
   },
-  stepBadgeText: { color: colors.primaryDark, fontWeight: "700", fontSize: 13 },
+  stepBadgeText: { color: colors.primaryLight, fontWeight: "700", fontSize: 13 },
   stepName: { fontSize: 14, fontWeight: "600", color: colors.text },
   stepDesc: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
 

@@ -358,7 +358,7 @@ const styles = StyleSheet.create({
     gap: 8,
     marginHorizontal: spacing.md,
     padding: spacing.sm,
-    backgroundColor: "#FBEAEA",
+    backgroundColor: colors.dangerSoft,
     borderRadius: radius.md,
   },
   errorText: { color: colors.danger, fontSize: 13, flex: 1 },

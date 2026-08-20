@@ -371,7 +371,7 @@ const styles = StyleSheet.create({
     marginRight: 6,
   },
   stepDotText: { color: colors.textInverse, fontSize: 11, fontWeight: "700" },
-  stepPillLabel: { color: colors.primaryDark, fontSize: 12, fontWeight: "600" },
+  stepPillLabel: { color: colors.primaryLight, fontSize: 12, fontWeight: "600" },
 
   itemCard: {
     backgroundColor: colors.surface,

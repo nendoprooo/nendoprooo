@@ -409,13 +409,13 @@ export function computeSettlement(
   const map = new Map<string, PayerBreakdown>();
   payerIds.forEach((p) => {
     let name = "";
-    let color = "#3A5A47";
+    let color = "#4E7A5E";
     let memberNames: string[] = [];
     if (p.type === "group") {
       const g = groups.find((gg) => gg.id === p.id)!;
       name = g.name;
       memberNames = diners.filter((d) => d.group_id === g.id).map((d) => d.name);
-      color = "#3A5A47";
+      color = "#4E7A5E";
     } else {
       const d = diners.find((dd) => dd.id === p.id)!;
       name = d.name;

@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
     marginRight: 6,
   },
   stepDotText: { color: colors.textInverse, fontSize: 11, fontWeight: "700" },
-  stepPillLabel: { color: colors.primaryDark, fontSize: 12, fontWeight: "600" },
+  stepPillLabel: { color: colors.primaryLight, fontSize: 12, fontWeight: "600" },
 
   infoBox: {
     flexDirection: "row",
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
     alignItems: "flex-start",
   },
-  infoText: { flex: 1, color: colors.primaryDark, fontSize: 12, lineHeight: 18 },
+  infoText: { flex: 1, color: colors.primaryLight, fontSize: 12, lineHeight: 18 },
 
   addRow: { flexDirection: "row", gap: spacing.sm, marginBottom: spacing.md },
   input: {

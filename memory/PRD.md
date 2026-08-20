@@ -22,3 +22,6 @@ A Spanish-language, EUR-currency Expo mobile app to scan restaurant receipts wit
 
 ## Tax / tip splitting
 Split **equally** among active payers (diner-alone or group) that have at least one assigned item. Reflected in each payer card as `+ IVA/propina`.
+
+## Design
+- **Dark theme (Jun 2026)**: elegant dark palette for low-light restaurants. Tokens centralized in `frontend/src/theme.ts` (bg #101311, surface #1A1E1B, moss green primary #4E7A5E, terracotta accent #D89A6A, `primaryLight`/`onPrimaryMuted`/`*Soft` tokens for text/soft surfaces). StatusBar light in `_layout.tsx`, `userInterfaceStyle: "dark"` in app.json.

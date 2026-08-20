@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
     marginRight: 6,
   },
   stepDotText: { color: colors.textInverse, fontSize: 11, fontWeight: "700" },
-  stepPillLabel: { color: colors.primaryDark, fontSize: 12, fontWeight: "600" },
+  stepPillLabel: { color: colors.primaryLight, fontSize: 12, fontWeight: "600" },
 
   addRow: { flexDirection: "row", gap: spacing.sm, marginBottom: spacing.md },
   input: {
@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "#F7EDE3",
+    backgroundColor: colors.accentSoft,
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: radius.pill,
