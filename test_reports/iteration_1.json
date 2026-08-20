@@ -1,0 +1,37 @@
+{
+  "summary": "SplitBill backend fully tested end-to-end via public EXPO_PUBLIC_BACKEND_URL. 11/11 pytest tests PASSED covering: health check, POST /api/scan (Gemini 3 Flash OCR) with a real Spanish restaurant receipt JPEG returning non-empty items[] + subtotal/tax/tip/total/currency=EUR + merchant, scan validation (empty + short image both return 400), full receipts CRUD (POST/GET list/GET by id/PUT/DELETE) with Create->GET and Update->GET persistence checks, 404 on missing id and on second delete, sort desc by created_at, and no MongoDB _id leaked in any response.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/conftest.py",
+    "/app/backend/tests/test_splitbill_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py PUT endpoint spreads {**existing, **payload.dict()} which preserves the original id and created_at from `existing` — correct, but note it silently ignores id/created_at fields if the client sends them in the payload (safe since ReceiptCreate schema doesn't allow them). No action needed.",
+    "list_receipts limits to 500 documents (to_list(500)); acceptable for MVP but should be paginated later.",
+    "_scan_with_gemini uses HTTP 502 for any unexpected LLM error (good). EMERGENT_LLM_KEY missing raises 500 (good)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/conftest.py (new)",
+    "/app/backend/tests/test_splitbill_api.py (new)"
+  ],
+  "success_rate": {
+    "backend": "100% (11/11)",
+    "frontend": "n/a (backend-only run)"
+  },
+  "seed_data_creation": "No persistent seed. Tests create TEST_-prefixed receipts and clean them up in fixture teardown / delete test.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Reusable pytest suite at /app/backend/tests/test_splitbill_api.py (conftest loads EXPO_PUBLIC_BACKEND_URL from frontend/.env). The scan test depends on /tmp/receipt.jpg which is regenerated on demand — if missing, re-run the receipt-generation snippet or the fixture will assert. Gemini 3 Flash successfully OCR'd the synthetic Spanish receipt (RESTAURANTE LA PLAZA with paella, cana, croquetas, IVA, propina) and returned properly structured items with quantity/unit_price/total_price and currency=EUR.",
+  "rca_of_issue": "N/A — no bugs found."
+}
