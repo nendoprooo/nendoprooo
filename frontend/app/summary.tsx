@@ -20,7 +20,7 @@ import { api } from "@/src/api";
 export default function SummaryScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { items, diners, groups, totals, merchant, currency, resetAll } = useReceipt();
+  const { items, diners, groups, totals, merchant, currency, resetAll, setTotals } = useReceipt();
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
@@ -31,6 +31,23 @@ export default function SummaryScreen() {
 
   const itemsSubtotal = items.reduce((s, it) => s + it.total_price, 0);
   const grandTotal = itemsSubtotal + (totals.tax || 0) + (totals.tip || 0);
+
+  const TIP_OPTIONS = [
+    { label: "Sin propina", pct: 0 },
+    { label: "5%", pct: 5 },
+    { label: "10%", pct: 10 },
+    { label: "15%", pct: 15 },
+  ];
+  const tipFor = (pct: number) => Number(((itemsSubtotal * pct) / 100).toFixed(2));
+  const selectedTipPct = TIP_OPTIONS.find(
+    (o) => Math.abs((totals.tip || 0) - tipFor(o.pct)) < 0.005,
+  )?.pct;
+
+  const applyTip = (pct: number) => {
+    Haptics.selectionAsync();
+    setTotals({ tip: tipFor(pct) });
+    setSaved(false);
+  };
   const paidSum = settlement.payers.reduce((s, p) => s + p.total, 0);
   const balanced = Math.abs(paidSum - grandTotal) < 0.02 && settlement.unassignedTotal < 0.01;
 
@@ -118,6 +135,32 @@ export default function SummaryScreen() {
             <BreakdownPill label="IVA" value={formatEUR(totals.tax)} />
             <BreakdownPill label="Propina" value={formatEUR(totals.tip)} />
           </View>
+        </View>
+
+        <View style={styles.tipCard} testID="tip-card">
+          <View style={styles.tipHead}>
+            <Ionicons name="cash-outline" size={16} color={colors.accent} />
+            <Text style={styles.tipTitle}>Propina rápida</Text>
+            <Text style={styles.tipAmount}>{formatEUR(totals.tip || 0)}</Text>
+          </View>
+          <View style={styles.tipRow}>
+            {TIP_OPTIONS.map((o) => {
+              const on = selectedTipPct === o.pct;
+              return (
+                <TouchableOpacity
+                  key={o.pct}
+                  testID={`tip-option-${o.pct}`}
+                  style={[styles.tipBtn, on && styles.tipBtnOn]}
+                  onPress={() => applyTip(o.pct)}
+                >
+                  <Text style={[styles.tipBtnText, on && styles.tipBtnTextOn]}>{o.label}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+          {selectedTipPct === undefined && (totals.tip || 0) > 0 && (
+            <Text style={styles.tipCustomNote}>Propina del ticket aplicada</Text>
+          )}
         </View>
 
         <View
@@ -319,6 +362,43 @@ const styles = StyleSheet.create({
   },
   breakLabel: { color: colors.onPrimaryMuted, fontSize: 11 },
   breakValue: { color: colors.textInverse, fontSize: 11, fontWeight: "700" },
+
+  tipCard: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    padding: spacing.md,
+    marginTop: spacing.md,
+    ...shadow.card,
+  },
+  tipHead: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: spacing.sm },
+  tipTitle: { flex: 1, fontSize: 13, fontWeight: "700", color: colors.text },
+  tipAmount: {
+    fontSize: 13,
+    fontWeight: "800",
+    color: colors.accent,
+    fontVariant: ["tabular-nums"],
+  },
+  tipRow: { flexDirection: "row", gap: spacing.sm },
+  tipBtn: {
+    flex: 1,
+    paddingVertical: 10,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surfaceAlt,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 40,
+  },
+  tipBtnOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+  tipBtnText: { fontSize: 12, fontWeight: "700", color: colors.textMuted },
+  tipBtnTextOn: { color: colors.textInverse },
+  tipCustomNote: {
+    marginTop: spacing.sm,
+    fontSize: 11,
+    fontStyle: "italic",
+    color: colors.textMuted,
+  },
 
   balanceBox: {
     flexDirection: "row",
